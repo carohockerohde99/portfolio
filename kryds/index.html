@@ -353,7 +353,7 @@ function tri(d,x,y){return d==='A'?`<path d="M${x-6} ${y-5}L${x} ${y}L${x-6} ${y
 const LOGO=[[3,2,'C'],[4,2,'A'],[5,1,'C'],[5,2,'R'],[5,3,'O'],[5,4,'S'],[5,5,'S'],[6,2,'O'],[7,2,'S'],[1,5,'W'],[2,5,'O'],[3,5,'R'],[4,5,'D']];
 function svgFor(p,show){
  const{W,H,ph}=p,w=W*CS,h=H*CS,o=[];const blackOn=$('optblack').checked;
- const LU=CS*.28,LH=LU*7+CS*.35;
+ const LU=CS*.4,LH=LU*7+CS*.45;
  o.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 ${-8-LH} ${w+16} ${h+16+LH}" width="${w+16}" height="${h+16+LH}">`);
  o.push(LOGO.map(([r,c,ch])=>`<text x="${((c-.5)*LU).toFixed(1)}" y="${(-LH+(r-.5)*LU+LU*.36).toFixed(1)}" text-anchor="middle" font-family="'Space Mono', monospace" font-weight="700" font-size="${(LU*.95).toFixed(1)}" fill="#3d3fc4">${ch}</text>`).join(''));
  o.push(`<rect x="0" y="0" width="${w}" height="${h}" fill="${EMPTY}"/>`);
