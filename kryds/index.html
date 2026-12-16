@@ -16,7 +16,7 @@
    PICTURE: ASCII-krydsord med gul overstregning; selve krydsordet til højre
    COLOUR and TYPE: lilla papir, blå skrift, røde stiplede linjer, gul highlighter; Major Mono Display + Space Mono
    LAYOUT: titel mellem dobbelte røde linjer; redigering venstre, krydsord højre; stables på mobil */
-:root{color-scheme:light dark;--bg:light-dark(#e9b8ea,#22183a);--ink:light-dark(#3d3fc4,#c9c4ff);--soft:light-dark(#5b4fa8,#a99ee0);--red:light-dark(#e0574f,#ff8a80);--yel:#f4ef3a;--grn:light-dark(#2f9e44,#7ee08f);--field:light-dark(#f4d6f4,#2e2250);--line:light-dark(#9a86d6,#5a4b8f)}
+:root{color-scheme:light;--bg:#e9b8ea;--ink:#3d3fc4;--soft:#5b4fa8;--red:#e0574f;--yel:#f4ef3a;--grn:#2f9e44;--field:#f4d6f4;--line:#9a86d6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Space Mono',ui-monospace,monospace;overflow-x:clip}
@@ -68,7 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <style>
 .work{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(18px,3vw,36px);padding:clamp(8px,2vw,24px) max(5vw,16px) clamp(20px,3vw,40px);max-width:1440px;margin:0 auto;align-items:start}
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.board{order:-1}}
-.panel{border:2px dashed var(--ink);padding:16px;background:color-mix(in srgb,var(--field) 45%,transparent)}
+.panel{border:2px dashed var(--ink);padding:16px;background:#eec9ee;background:color-mix(in srgb,var(--field) 45%,transparent)}
 .panel h2{font-size:20px;margin-bottom:4px}
 .panel h2::before,.board h2::before{content:'## ';color:var(--red)}
 .hint{color:var(--soft);font-size:13px;margin:0 0 12px}
