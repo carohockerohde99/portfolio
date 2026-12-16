@@ -42,7 +42,7 @@
   header nav.right{text-align:right}
   header nav a{opacity:.75;transition:opacity .2s}
   header nav a:hover,header nav a.active{opacity:1}
-  header nav a.active::before{content:"● ";font-size:8px;vertical-align:2px}
+  header nav a.active::before{content:"●︎ ";font-size:8px;vertical-align:2px}
 
   /* ============ SIDER ============ */
   .page{display:none;min-height:100vh;padding:calc(var(--pad) + 110px) var(--pad) var(--pad)}
@@ -157,6 +157,11 @@
   .about .cv dd a:hover{opacity:.6}
   .contact a{display:block;font-weight:600;font-size:clamp(36px,7vw,110px);letter-spacing:-.05em;line-height:1;transition:opacity .2s}
   .contact a:hover{opacity:.5}
+  .contact a.crow{display:grid;grid-template-columns:minmax(90px,180px) 1fr;align-items:baseline;gap:16px;font-size:clamp(22px,3.4vw,52px);letter-spacing:-.03em;line-height:1.1;padding:18px 0;border-top:1px solid #333}
+  .contact a.crow:last-child{border-bottom:1px solid #333}
+  .contact a.crow .k{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+  .contact a.crow .v{overflow-wrap:anywhere}
+  @media (max-width:600px){.contact a.crow{grid-template-columns:1fr;gap:6px}}
   .contact .small{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:40px;text-transform:uppercase}
 
   @media (max-width:820px){
@@ -251,7 +256,7 @@ window.addEventListener('hashchange',gcCount);
         <div class="block">
           <h3>Seen &amp; Shortlisted</h3>
           <dl class="cv">
-            <dt>2026</dt><dd><a href="https://markedsforing.dk/artikler/nyheder/musikfestival-vil-ramme-veteraner-med-camouflage-og-militaere-kodeord/" target="_blank" rel="noopener">Featured in Markedsføring ↗<br><span class="sub">Veteranfonden × Engage Festival</span></a></dd>
+            <dt>2026</dt><dd><a href="https://markedsforing.dk/artikler/nyheder/musikfestival-vil-ramme-veteraner-med-camouflage-og-militaere-kodeord/" target="_blank" rel="noopener">Featured in Markedsføring ↗︎<br><span class="sub">Veteranfonden × Engage Festival</span></a></dd>
             <dt>2026</dt><dd><a href="#din-donation">Shortlist, Creative Circle YCCA<br><span class="sub">Din Donation Rækker Længere End Du Tror</span></a></dd>
             <dt>2025</dt><dd><a href="#ny-helt-paa-himlen">Shortlist, Creative Circle YCCA<br><span class="sub">Ny Helt På Himlen</span></a></dd>
             <dt>2025</dt><dd><a href="#sparkling-or-still">Shortlist, Creative Circle OSF<br><span class="sub">Sparkling Or Still?</span></a></dd>
@@ -264,10 +269,10 @@ window.addEventListener('hashchange',gcCount);
   <!-- CONTACT -->
   <section class="page" id="contact">
     <div class="contact">
-      <a href="tel:+4528772587">+45 28 77 25 87</a>
-      <a href="mailto:caroh@hotmail.dk">Mail</a>
-      <a href="https://www.instagram.com/caroline_viktoria/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.linkedin.com/in/caroline-viktoria-hocke-rohde/" target="_blank" rel="noopener">LinkedIn</a>    </div>
+      <a class="crow" href="tel:+4528772587"><span class="k">Tel</span><span class="v">+45 28 77 25 87</span></a>
+      <a class="crow" href="mailto:caroh@hotmail.dk"><span class="k">Mail</span><span class="v">caroh@hotmail.dk</span></a>
+      <a class="crow" href="https://www.instagram.com/caroline_viktoria/" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">caroline_viktoria ↗︎</span></a>
+      <a class="crow" href="https://www.linkedin.com/in/caroline-viktoria-hocke-rohde/" target="_blank" rel="noopener"><span class="k">Linkedin</span><span class="v">caroline viktoria hocke rohde ↗︎</span></a>    </div>
   </section>
 </main>
 
@@ -422,9 +427,9 @@ function renderOtherDetail(i){
       ${body}
     </div>
     <div class="pager">
-      <a href="${oHref(prev)}">← ${esc(prev.title)}</a>
+      <a href="${oHref(prev)}">←︎ ${esc(prev.title)}</a>
       <a href="#other">All other things</a>
-      <a href="${oHref(next)}">${esc(next.title)} →</a>
+      <a href="${oHref(next)}">${esc(next.title)} →︎</a>
     </div>`;
 }
 
@@ -433,11 +438,11 @@ function mediaItem(m,title){
   if(typeof m==="string") return `<figure>${media(m,esc(title),true)}</figure>`;
   if(m.film) return `<button class="yt film" data-film="${m.film}" type="button">
       ${m.poster?`<img src="${m.poster}" alt="${esc(m.title||"")}" loading="lazy">`:""}
-      <span class="play">▶</span>
+      <span class="play">▶︎</span>
       <span class="yt-cap"><span class="yt-title">${esc(m.title||"")}</span><span class="yt-sub">Play film</span></span></button>`;
   if(m.yt) return `<a class="yt" data-yt="${m.yt}" href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">
       ${m.poster?`<img src="${m.poster}" alt="${esc(m.title||"")}" loading="lazy">`:""}
-      <span class="play">▶</span>
+      <span class="play">▶︎</span>
       <span class="yt-cap"><span class="yt-title">${esc(m.title||"Se filmen")}</span><span class="yt-sub">Play film</span></span></a>`;
   return `<figure${m.wide?' class="wide"':""}${m.span?` style="grid-column:span ${m.span}"`:""}>${media(m.src,esc(title),true)}${m.caption?`<figcaption>${esc(m.caption)}</figcaption>`:""}</figure>`;
 }
@@ -451,15 +456,15 @@ function renderProject(i){
         ${secs}
         ${p.agency?`<div class="sec"><h3>Agency</h3><p>${esc(p.agency)}</p></div>`:""}
         ${p.credit&&p.credit.length?`<div class="sec"><h3>Credit</h3><p>${p.credit.map(esc).join("<br>")}</p></div>`:""}
-        ${p.award?`<div class="award">✦ ${esc(p.award)}</div>`:""}
-        ${p.press?`<a class="press" href="${p.press.url}" target="_blank" rel="noopener"><span>Featured in ${esc(p.press.source)}</span>${esc(p.press.title)} ↗</a>`:""}
+        ${p.award?`<div class="award">✦︎ ${esc(p.award)}</div>`:""}
+        ${p.press?`<a class="press" href="${p.press.url}" target="_blank" rel="noopener"><span>Featured in ${esc(p.press.source)}</span>${esc(p.press.title)} ↗︎</a>`:""}
       </aside>
       <div class="stack cols-${p.cols||1}">${(p.media||[]).map(m=>mediaItem(m,p.title)).join("")}</div>
     </div>
     <div class="pager">
-      <a href="#${prev.slug}">← ${esc(prev.title)}</a>
+      <a href="#${prev.slug}">←︎ ${esc(prev.title)}</a>
       <a href="#works">All works</a>
-      <a href="#${next.slug}">${esc(next.title)} →</a>
+      <a href="#${next.slug}">${esc(next.title)} →︎</a>
     </div>`;
 }
 
