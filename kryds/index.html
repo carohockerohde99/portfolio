@@ -351,8 +351,21 @@ function setStatus(s){$('status').textContent=s}
 const CS=40,INK='#3A373D',EMPTY='#F0D9F0',LINE='#58545B';
 function wrap(text,maxc){const parts=[];for(const w of text.split(' ')){const sg=w.split('-');sg.forEach((s,i)=>parts.push(s+(i<sg.length-1?'-':'')))}
  const lines=[];let cur='';for(const p of parts){const j=(!cur||cur.endsWith('-'))?'':' ';if(!cur||cur.length+j.length+p.length<=maxc)cur+=j+p;else{lines.push(cur);cur=p}}if(cur)lines.push(cur);return lines}
-function fit(text,bw,bh,cond){const k=cond?.48:.57;for(const size of(cond?[12,11,10,9,8.5,8,7.5,7]:[8.5,8,7.5,7,6.5,6])){const maxc=Math.max(2,Math.floor(bw/(size*k)));const lines=wrap(text,maxc);if(lines.length*size*1.05<=bh&&Math.max(...lines.map(l=>l.length))<=maxc)return[lines,size]}return[wrap(text,Math.floor(bw/(5.5*k))),5.5]}
-function tblock(text,x,y,w,h,cond,color){const[lines,size]=fit(text.toUpperCase(),w-4,h-3,cond);const lh=size*1.05,y0=y+h/2-(lines.length-1)*lh/2+size*.36;
+const MCX=document.createElement('canvas').getContext('2d');
+function tw(s,size,cond){MCX.font=(cond?'400 ':'700 ')+size+'px '+(cond?'Anton, Impact, sans-serif':'"Roboto Condensed", "Arial Narrow", sans-serif');return MCX.measureText(s).width}
+function wrapW(text,bw,size,cond){const parts=[];for(const w of text.split(' ')){const sg=w.split('-');sg.forEach((s,i)=>parts.push(s+(i<sg.length-1?'-':'')))}
+ const lines=[];let cur='';for(const p of parts){const j=(!cur||cur.endsWith('-'))?'':' ';if(!cur||tw(cur+j+p,size,cond)<=bw)cur+=j+p;else{lines.push(cur);cur=p}}if(cur)lines.push(cur);return lines}
+const VOW='AEIOUYÆØÅÉÁÍÓÚ',ONS=['BL','BR','DR','FL','FR','GL','GR','KL','KN','KR','PL','PR','SK','SL','SM','SN','SP','ST','SV','TR','TV','CH'];
+function sylOk(w,q){const a=w[q],b=w[q+1]||'';if(VOW.includes(a))return false;if(VOW.includes(b))return true;return ONS.includes(a+b)&&VOW.includes(w[q+2]||'')}
+function hyph(text,bw,size,cond,any){return text.split(' ').map(w=>{if(w.length<6||w.includes('-')||tw(w,size,cond)<=bw)return w;let best=-1,bs=1e9;
+ for(let q=3;q<=w.length-3;q++){if(tw(w.slice(0,q)+'-',size,cond)>bw||tw(w.slice(q),size,cond)>bw)continue;const ok=sylOk(w,q);if(!ok&&!any)continue;const sc=Math.abs(q-w.length/2)+(ok?0:100)-q*.001;if(sc<bs){bs=sc;best=q}}
+ return best>0?w.slice(0,best)+'-'+w.slice(best):w}).join(' ')}
+function fitAt(text,bw,bh,size,cond,split){const lines=wrapW(split?hyph(text,bw,size,cond,split===2):text,bw,size,cond);return lines.length*size*1.02<=bh&&lines.every(l=>tw(l,size,cond)<=bw)?[lines,size]:null}
+function fit(text,bw,bh,cond){const S=cond?[14,13,12,11,10.5,10,9.5,9,8.5,8,7.5,7]:[12,11,10.5,10,9.5,9,8.5,8,7.5,7,6.5,6],T=cond?10:9,hi=S.filter(s=>s>=T),lo=S.filter(s=>s<T);let r;
+ for(const s of hi)if(r=fitAt(text,bw,bh,s,cond,0))return r;for(const s of hi)if(r=fitAt(text,bw,bh,s,cond,1))return r;
+ for(const s of lo)if(r=fitAt(text,bw,bh,s,cond,0))return r;for(const s of lo)if(r=fitAt(text,bw,bh,s,cond,1))return r;for(const s of S)if(s>=8&&(r=fitAt(text,bw,bh,s,cond,2)))return r;
+ const k=cond?.48:.57;return[wrap(text,Math.floor(bw/(5.5*k))),5.5]}
+function tblock(text,x,y,w,h,cond,color){const[lines,size]=fit(text.toUpperCase(),w-3,h-2,cond);const lh=size*1.02,y0=y+h/2-(lines.length-1)*lh/2+size*.36;
  const fam=cond?"Anton, Impact, sans-serif":"'Roboto Condensed', 'Arial Narrow', sans-serif",wt=cond?400:700;
  return lines.map((l,i)=>`<text x="${(x+w/2).toFixed(1)}" y="${(y0+i*lh).toFixed(1)}" text-anchor="middle" font-family="${fam}" font-weight="${wt}" font-size="${size}" fill="${color}">${esc(l)}</text>`).join('')}
 function icon(n,cx,cy,size){const d=ICONS[n]||CUSTOM[n];if(!d)return'';const s=size/100;return`<g transform="translate(${(cx-size/2).toFixed(1)} ${(cy-size/2).toFixed(1)}) scale(${s.toFixed(4)})" fill="${INK}">${d.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`}
